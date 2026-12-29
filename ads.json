@@ -1,3 +1,4 @@
+
 {
   "schemaVersion": 1,
   "enabled": true,
@@ -35,7 +36,7 @@
         {
           "type": "video",
           "enabled": true,
-          "src": "https://boktoss2345.github.io/Offline-Audio-Player-and-Music-Organizer-475856/assets/635574568.mp4",
+          "src": "https://boktoss2345.github.io/Photo-Library-Manager-Slideshow-Viewer-Local-47859d/assets/635574568.mp4",
           "autoplay": true,
           "loop": true,
           "muted": true,
@@ -84,7 +85,7 @@
         {
           "type": "video",
           "enabled": true,
-          "src": "https://boktoss2345.github.io/Offline-Audio-Player-and-Music-Organizer-475856/assets/635574568.mp4",
+          "src": "https://boktoss2345.github.io/Photo-Library-Manager-Slideshow-Viewer-Local-47859d/assets/635574568.mp4",
           "autoplay": true,
           "loop": true,
           "muted": true,
@@ -133,7 +134,7 @@
         {
           "type": "video",
           "enabled": true,
-          "src": "https://boktoss2345.github.io/Offline-Audio-Player-and-Music-Organizer-475856/assets/635574568.mp4",
+          "src": "https://boktoss2345.github.io/Photo-Library-Manager-Slideshow-Viewer-Local-47859d/assets/635574568.mp4",
           "autoplay": true,
           "loop": true,
           "muted": true,
