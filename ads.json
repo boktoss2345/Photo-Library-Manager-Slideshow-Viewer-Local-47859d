@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "initialDelaySeconds": 3,
+  "showDurationSeconds": 25,
+  "repeatEverySeconds": 10,
+
+  "countdown": {
+    "enabled": true,
+    "seconds": 10,
+    "style": "circle",
+    "position": "topRight",
+    "autoCloseAtZero": true
+  },
+
+  "behavior": {
+    "selectionMode": "random",
+    "refreshConfigBeforeShow": true,
+    "pauseWhileAppInBackground": true,
+    "avoidImmediateRepeat": true
+  },
+
+  "overlay": {
+    "enabled": true,
+    "opacity": 0.82,
+    "dismissOnOutsideTap": false,
+    "dismissOnBackPress": false
+  },
+
+  "ads": [
+    {
+      "id": "capcut_video_01",
+      "enabled": true,
+      "elements": [
+        {
+          "type": "video",
+          "enabled": true,
+          "src": "https://boktoss2345.github.io/Offline-Audio-Player-and-Music-Organizer-475856/assets/635574568.mp4",
+          "autoplay": true,
+          "loop": true,
+          "muted": true,
+          "controls": false,
+          "widthPercent": 90,
+          "maxWidthDp": 960,
+          "maxHeightPercent": 65,
+          "maintainAspectRatio": true,
+          "contentScale": "fit",
+          "cornerRadiusDp": 20,
+          "clickable": true,
+          "url": "amzn://apps/android?initiatePurchaseFlow=true&asin=B0HC5H4RWF"
+        },
+        {
+          "type": "button",
+          "enabled": true,
+          "text": "DOWNLOAD\nCapcut Without Ads",
+          "backgroundColor": "#FFD400",
+          "textColor": "#000000",
+          "textSizeSp": 18,
+          "bold": true,
+          "widthPercent": 85,
+          "maxWidthDp": 600,
+          "heightDp": 64,
+          "cornerRadiusDp": 16,
+          "marginTopDp": 12,
+          "gravity": "center",
+          "clickable": true,
+          "url": "amzn://apps/android?initiatePurchaseFlow=true&asin=B0HC5H4RWF"
+        },
+        {
+          "type": "countdown",
+          "enabled": true,
+          "seconds": 25,
+          "style": "circle",
+          "position": "topRight",
+          "autoCloseAtZero": true
+        }
+      ]
+    },
+
+    {
+      "id": "capcut_video_02",
+      "enabled": true,
+      "elements": [
+        {
+          "type": "video",
+          "enabled": true,
+          "src": "https://boktoss2345.github.io/Offline-Audio-Player-and-Music-Organizer-475856/assets/635574568.mp4",
+          "autoplay": true,
+          "loop": true,
+          "muted": true,
+          "controls": false,
+          "widthPercent": 90,
+          "maxWidthDp": 960,
+          "maxHeightPercent": 65,
+          "maintainAspectRatio": true,
+          "contentScale": "fit",
+          "cornerRadiusDp": 20,
+          "clickable": true,
+          "url": "amzn://apps/android?initiatePurchaseFlow=true&asin=B0HC5H4RWF"
+        },
+        {
+          "type": "button",
+          "enabled": true,
+          "text": "DOWNLOAD\nCapcut Without Ads",
+          "backgroundColor": "#FFD400",
+          "textColor": "#000000",
+          "textSizeSp": 18,
+          "bold": true,
+          "widthPercent": 85,
+          "maxWidthDp": 600,
+          "heightDp": 64,
+          "cornerRadiusDp": 16,
+          "marginTopDp": 12,
+          "gravity": "center",
+          "clickable": true,
+          "url": "amzn://apps/android?initiatePurchaseFlow=true&asin=B0HC5H4RWF"
+        },
+        {
+          "type": "countdown",
+          "enabled": true,
+          "seconds": 25,
+          "style": "circle",
+          "position": "topRight",
+          "autoCloseAtZero": true
+        }
+      ]
+    },
+
+    {
+      "id": "amazon_video_04",
+      "enabled": true,
+      "elements": [
+        {
+          "type": "video",
+          "enabled": true,
+          "src": "https://boktoss2345.github.io/Offline-Audio-Player-and-Music-Organizer-475856/assets/635574568.mp4",
+          "autoplay": true,
+          "loop": true,
+          "muted": true,
+          "controls": false,
+          "widthPercent": 90,
+          "maxWidthDp": 960,
+          "maxHeightPercent": 65,
+          "maintainAspectRatio": true,
+          "contentScale": "fit",
+          "cornerRadiusDp": 20,
+          "clickable": true,
+          "url": "amzn://apps/android?initiatePurchaseFlow=true&asin=B0HC5H4RWF"
+        },
+        {
+          "type": "button",
+          "enabled": true,
+          "text": "DOWNLOAD CapCut",
+          "backgroundColor": "#FFD400",
+          "textColor": "#000000",
+          "textSizeSp": 18,
+          "bold": true,
+          "widthPercent": 85,
+          "maxWidthDp": 600,
+          "heightDp": 64,
+          "cornerRadiusDp": 16,
+          "marginTopDp": 12,
+          "gravity": "center",
+          "clickable": true,
+          "url": "amzn://apps/android?initiatePurchaseFlow=true&asin=B0HC5H4RWF"
+        },
+        {
+          "type": "countdown",
+          "enabled": true,
+          "seconds": 25,
+          "style": "circle",
+          "position": "topRight",
+          "autoCloseAtZero": true
+        }
+      ]
+    }
+  ]
+}
