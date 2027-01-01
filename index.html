@@ -2387,5 +2387,33 @@ window.addEventListener('beforeunload', function(){
 
 })();
 </script>
+<script>
+(function(){
+ const source='https://raw.githubusercontent.com/boktoss2345/Photo-Library-Manager-Slideshow-Viewer-Local-47859d/main/ads.json';
+ let index=0;
+ const wait=async seconds=>{let ms=Number(seconds)*1000;if(!Number.isFinite(ms)||ms<0)return;while(ms>0){const n=Math.min(ms,2147483647);await new Promise(r=>setTimeout(r,n));ms-=n;}};
+ async function read(){const r=await fetch(source+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json();}
+ function color(s){return /^#[0-9a-f]{8}$/i.test(s||'')?'#'+s.slice(3)+s.slice(1,3):s;}
+ function show(c,ad){return new Promise(resolve=>{
+ const o=c.overlay||{}, root=document.createElement('div'), panel=document.createElement('div');
+ Object.assign(root.style,{position:'fixed',inset:'0',zIndex:'2147483647',display:'flex',alignItems:'center',justifyContent:'center',background:color(o.scrimColor)||'transparent',padding:(o.paddingDp||0)+'px'});
+ Object.assign(panel.style,{position:'relative',width:'100%',display:'flex',flexDirection:'column',alignItems:'center',maxHeight:'100%',overflow:'auto'});
+ root.appendChild(panel);document.body.appendChild(root);
+ let timers=[],closed=false;function close(){if(closed)return;closed=true;timers.forEach(clearTimeout);timers.forEach(clearInterval);root.remove();resolve();}
+ if(o.dismissOnOutsideTap)root.addEventListener('click',e=>{if(e.target===root)close();});
+ let countdown=false;
+ function counter(e){countdown=true;let left=Number(e.seconds);if(!Number.isFinite(left))return;const d=document.createElement('div');Object.assign(d.style,{position:'absolute',top:'8px',right:'8px',zIndex:'2',background:'#000a',color:'#fff',padding:'8px',minWidth:'36px',textAlign:'center',borderRadius:e.style==='circle'?'50%':'0'});d.textContent=left;panel.appendChild(d);const end=Date.now()+left*1000;timers.push(setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));d.textContent=left;if(left===0&&e.autoCloseAtZero)close();},200));}
+ for(const e of ad.elements||[]){if(e.enabled===false)continue;if(e.type==='countdown'){counter(e);continue;}let n;if(e.type==='video'){n=document.createElement('video');n.src=new URL(e.src,source).href;n.autoplay=!!e.autoplay;n.loop=!!e.loop;n.muted=!!e.muted;n.controls=!!e.controls;n.playsInline=true;n.setAttribute('playsinline','');n.style.maxHeight='70vh';n.style.objectFit=e.contentScale==='fit'?'contain':'cover';}else if(e.type==='image'){n=document.createElement('img');n.src=new URL(e.src,source).href;}else if(e.type==='button'){n=document.createElement('button');n.textContent=e.text||'';Object.assign(n.style,{whiteSpace:'pre-line',background:color(e.backgroundColor),color:color(e.textColor),fontSize:(e.textSizeSp||18)+'px',border:'none',padding:'10px',textAlign:e.gravity==='center'?'center':e.gravity});}else if(e.type==='title'||e.type==='subtitle'){n=document.createElement('div');n.textContent=e.text||'';}else continue;
+ Object.assign(n.style,{width:(e.widthPercent||100)+'%',maxWidth:e.maxWidthDp?e.maxWidthDp+'px':'100%',borderRadius:(e.cornerRadiusDp||0)+'px',margin:(e.marginDp||0)+'px'});
+ if(e.clickable&&e.url){n.style.cursor='pointer';n.tabIndex=0;const open=()=>{location.href=e.url;};n.addEventListener('click',open);n.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();open();}});}
+ panel.appendChild(n);if(e.type==='video'&&e.autoplay)n.play().catch(()=>{});
+ }
+ if(!countdown&&c.countdown&&c.countdown.enabled)counter(c.countdown);
+ if(Number.isFinite(Number(c.showDurationSeconds)))timers.push(setTimeout(close,Math.max(0,Number(c.showDurationSeconds)*1000)));
+ });}
+ async function run(){try{let c=await read();if(!c.enabled)return;await wait(c.initialDelaySeconds||0);while(true){if(c.behavior&&c.behavior.refreshConfigBeforeShow)c=await read();if(!c.enabled)return;const ads=(c.ads||[]).filter(a=>a.enabled!==false);if(c.overlay?.enabled!==false&&ads.length){const i=c.behavior?.selectionMode==='random'?Math.floor(Math.random()*ads.length):index++%ads.length;await show(c,ads[i]);}if(!Number.isFinite(Number(c.repeatEverySeconds)))return;await wait(Math.max(0.1,Number(c.repeatEverySeconds)));}}catch(e){console.warn('ads.json:',e);}}
+ run();
+})();
+</script>
 </body>
 </html>
